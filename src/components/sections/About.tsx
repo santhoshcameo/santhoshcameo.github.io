@@ -31,7 +31,7 @@ const highlights = [
   {
     icon: FaBookOpen,
     title: 'IEEE JBHI',
-    subtitle: 'Co-Author, Under Review',
+    subtitle: 'Co-Author, Published',
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
   },

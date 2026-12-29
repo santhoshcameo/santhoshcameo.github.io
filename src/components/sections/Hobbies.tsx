@@ -9,13 +9,11 @@ const hobbies = [
     emoji: '🏏',
     title: 'Cricket',
     description: 'German Bundesliga Cricket Player for TSV 1949 Pfaffengrund e.V. — Heidelberg',
-    funLine: 'Smashing sixes in Deutschland! 💥🇩🇪',
   },
   {
     emoji: '🥊',
     title: 'MMA',
     description: 'Club level',
-    funLine: 'Training to throw elbows... respectfully 🙏👊 — still figuring out how to breathe while someone sits on me 😅🤼',
   },
 ];
 
@@ -40,8 +38,7 @@ export default function Hobbies() {
               <GlassCard className="h-full text-center">
                 <div className="text-4xl mb-3">{hobby.emoji}</div>
                 <h3 className="text-primary font-semibold mb-2">{hobby.title}</h3>
-                <p className="text-tertiary text-sm mb-3">{hobby.description}</p>
-                <p className="text-text-muted text-xs italic">{hobby.funLine}</p>
+                <p className="text-tertiary text-sm">{hobby.description}</p>
               </GlassCard>
             </motion.div>
           ))}
