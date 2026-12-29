@@ -4,7 +4,6 @@ export interface Profile {
   taglines: string[];
   summary: string;
   location: string;
-  email: string;
   github: string;
   linkedin: string;
   googleScholar: string;

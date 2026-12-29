@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 import { NAV_LINKS } from '@/lib/constants';
+import { profile } from '@/data/profile';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function Navbar() {
@@ -44,7 +45,7 @@ export default function Navbar() {
       }
     }}>
       <nav className="wrap bar" aria-label="Main">
-        <a href="#main" className="brand" aria-label="SP — Santhosh Parampottupadam, home" onClick={() => setOpen(false)}>
+        <a href="#main" className="brand" aria-label={`SP — ${profile.name}, home`} onClick={() => setOpen(false)}>
           <span aria-hidden="true">✳</span> SP
         </a>
         <div className="primary-links">

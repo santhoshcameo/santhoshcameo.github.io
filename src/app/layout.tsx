@@ -5,17 +5,21 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ThemeProvider from '@/components/providers/ThemeProvider';
+import { profile } from '@/data/profile';
 
 const display = Fraunces({ subsets: ['latin'], weight: '400', variable: '--display' });
 const sans = localFont({ src: './fonts/GeistVF.woff', weight: '100 900', variable: '--sans' });
 const mono = localFont({ src: './fonts/GeistMonoVF.woff', weight: '100 900', variable: '--mono' });
 
 export const metadata: Metadata = {
-  title: 'Santhosh Parampottupadam | AI Researcher, PhD',
+  title: `${profile.name} | ${profile.title}`,
   description:
-    'Santhosh Parampottupadam is an AI researcher specializing in medical AI. He completed his PhD at the University of Heidelberg in May 2026, conducting research at DKFZ.',
+    `${profile.name} builds interactive AI systems and researches AI agents, knowledge graphs, and privacy in machine learning.`,
   keywords: [
     'AI Researcher',
+    'Interactive AI',
+    'AI Agents',
+    'Knowledge Graphs',
     'Federated Learning',
     'Privacy-Preserving AI',
     'DKFZ',

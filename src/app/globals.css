@@ -92,7 +92,7 @@ header { position: sticky; top: 0; background: var(--paper); z-index: 2; border-
 .byline { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--accent); }
 .byline::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); }
 .byline span { color: var(--rust); }
-h1, h2, h3, .role, .email { font-family: var(--display), serif; font-weight: 400; line-height: 1.13; }
+h1, h2, h3, .role { font-family: var(--display), serif; font-weight: 400; line-height: 1.13; }
 h1 { margin: 1.6rem 0; font-size: min(5.9vw, 84px); letter-spacing: -.06em; line-height: 1.02; }
 h1 span { display: block; color: var(--accent); }
 .hero p { max-width: 32em; font-size: clamp(1.08rem, 1.55vw, 1.35rem); line-height: 1.5; color: var(--muted); }
@@ -205,11 +205,9 @@ dd { margin-top: 4px; font-size: .96rem; }
 .sports { margin-top: 30px; }
 .sports svg { color: var(--rust); font-size: 2rem; margin-bottom: 12px; }
 footer#contact { padding: 64px 0 32px; background: var(--ink); color: var(--paper); }
-#contact .micro { color: inherit; }
 #contact a:hover { color: inherit; text-decoration: underline; }
 #contact a:focus-visible { outline-color: currentColor; }
-.email { display: inline-block; font-size: min(5.4vw, 76px); letter-spacing: -.04em; margin: 24px 0 40px; }
-.end-links { gap: 0 22px; margin-bottom: 28px; }
+.end-links { gap: 0 22px; margin: 24px 0 28px; }
 .end-links a { line-height: 44px; }
 .end-links a:last-child { margin-left: auto; }
 
