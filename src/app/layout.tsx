@@ -8,9 +8,9 @@ import ThemeProvider from '@/components/providers/ThemeProvider';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Santhosh Parampottupadam | AI Researcher & Doctoral Researcher',
+  title: 'Santhosh Parampottupadam | AI Researcher, PhD',
   description:
-    'Personal portfolio of Santhosh Parampottupadam — AI Researcher and Doctoral Researcher at University of Heidelberg & DKFZ, specializing in AI applied in the medical domain.',
+    'Santhosh Parampottupadam is an AI researcher specializing in medical AI. He completed his PhD at the University of Heidelberg in May 2026, conducting research at DKFZ.',
   keywords: [
     'AI Researcher',
     'Federated Learning',

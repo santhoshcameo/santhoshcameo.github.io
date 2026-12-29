@@ -2,6 +2,13 @@ import { Education } from '@/types';
 
 export const educationList: Education[] = [
   {
+    id: 'heidelberg',
+    institution: 'University of Heidelberg',
+    location: 'Heidelberg, Germany',
+    degree: 'PhD',
+    period: 'May 2023 – May 2026',
+  },
+  {
     id: 'nci',
     institution: 'National College of Ireland',
     location: 'Dublin, Ireland',

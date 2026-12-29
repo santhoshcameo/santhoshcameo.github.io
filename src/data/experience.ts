@@ -5,8 +5,8 @@ export const experiences: Experience[] = [
     id: 'dkfz-phd',
     company: 'University of Heidelberg & German Cancer Research Center (DKFZ)',
     location: 'Heidelberg, Germany',
-    role: 'PhD Student — Medical AI & Agentic Systems (Prof. Klaus Maier-Hein Lab)',
-    period: 'May 2023 – Present',
+    role: 'Doctoral Researcher — Medical AI & Agentic Systems (Prof. Klaus Maier-Hein Lab)',
+    period: 'May 2023 – May 2026',
     bullets: [
       'Developed and validated foundation model fine-tuning workflows (Mistral, Qwen, LLaMA via LoRA/QLoRA) and agentic AI systems as production-ready services for clinical environments, with rigorous LLM benchmarking ensuring compliance and reliability for end users.',
       'Designed and deployed an agentic GraphRAG system combining a Neo4j knowledge graph with ChromaDB semantic search, BM25 retrieval, and cross-encoder re-ranking; LangChain query router dynamically blends graph traversal with vector retrieval, enabling traceable, relationship-aware retrieval over structured clinical data with Qwen synthesizing grounded, source-attributable responses.',
