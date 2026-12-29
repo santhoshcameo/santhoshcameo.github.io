@@ -9,7 +9,7 @@ export default function Hero() {
       <div>
         <div className="micro byline">{profile.title} <span>/</span> {profile.location}</div>
         <h1>{profile.name.slice(0, surnameStart)} <span>{profile.name.slice(surnameStart + 1)}</span></h1>
-        <p>I build interactive AI systems that pair AI agents with knowledge graphs. You can ask a question, trace the evidence behind an answer, and guide what the agent does next.</p>
+        <p>I build AI systems that work on your behalf. My research explores how teams of agents can communicate, teach each other new skills, and improve with experience across finance, healthcare, and beyond.</p>
         <div className="actions">
           <a className="primary" href="#publications">Explore research <FiArrowDown /></a>
         </div>

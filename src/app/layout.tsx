@@ -14,7 +14,7 @@ const mono = localFont({ src: './fonts/GeistMonoVF.woff', weight: '100 900', var
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.title}`,
   description:
-    `${profile.name} builds interactive AI systems and researches AI agents, knowledge graphs, and privacy in machine learning.`,
+    `${profile.name} explores how AI agents can work together, learn from one another, and act on people’s behalf across finance, healthcare, and beyond.`,
   keywords: [
     'AI Researcher',
     'Interactive AI',
