@@ -12,13 +12,13 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Publications />
       <About />
       <Experience />
-      <Publications />
-      <Skills />
-      <GitHubActivity />
       <Education />
       <Awards />
+      <Skills />
+      <GitHubActivity />
       <Hobbies />
     </>
   );

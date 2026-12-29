@@ -1,174 +1,94 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrophy } from 'react-icons/fa';
-import { FiChevronDown } from 'react-icons/fi';
+import { FiPlus, FiSearch, FiStar } from 'react-icons/fi';
 import SectionHeading from '@/components/ui/SectionHeading';
-import GlassCard from '@/components/ui/GlassCard';
-import Badge from '@/components/ui/Badge';
 import { publications } from '@/data/publications';
-import { PublicationStatus } from '@/types';
+import type { Publication, PublicationStatus } from '@/types';
 
-const statusConfig: Record<PublicationStatus, { label: string; variant: 'success' | 'warning' | 'accent' | 'award' }> = {
-  published: { label: 'Published', variant: 'success' },
-  'under-review': { label: 'Under Review', variant: 'warning' },
-  'in-progress': { label: 'In Progress', variant: 'accent' },
-  award: { label: 'Award', variant: 'award' },
+const labels: Record<PublicationStatus, string> = {
+  published: 'Published',
+  'under-review': 'Under review',
+  award: 'Award',
+  'in-progress': 'In progress',
 };
+const statuses = Array.from(new Set(publications.map(paper => paper.status)));
+const years = Array.from(new Set(publications.map(paper => paper.year))).sort((a, b) => b - a);
 
-const filters: { label: string; value: PublicationStatus | 'all' }[] = [
-  { label: 'All', value: 'all' },
-  { label: 'Published', value: 'published' },
-  { label: 'Award', value: 'award' },
-  { label: 'Under Review', value: 'under-review' },
-  { label: 'In Progress', value: 'in-progress' },
-];
+function Paper({ paper }: { paper: Publication }) {
+  return (
+    <article className={`paper ${paper.featured ? 'featured' : ''}`}>
+      <div className="paper-meta micro">
+        {paper.featured && <span className="featured-label"><FiStar /> Featured</span>}
+        {paper.year} <span className={paper.status}>{labels[paper.status]}</span>
+      </div>
+      <div>
+        <h3>{paper.title}</h3>
+        <p className="venue">{paper.venue}</p>
+        <p className="authors">{paper.authors}</p>
+        {paper.award && <strong className="award">{paper.award}</strong>}
+        <ul className="tags">{paper.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+      </div>
+      {(paper.abstract || paper.keywords?.length) && (
+        <details>
+          <summary>Abstract<span className="sr-only"> for {paper.title}</span><FiPlus /></summary>
+          <p>{paper.abstract}</p>
+          {paper.keywords?.length && <p className="keywords">Keywords: {paper.keywords.join(', ')}</p>}
+        </details>
+      )}
+    </article>
+  );
+}
 
 export default function Publications() {
-  const [filter, setFilter] = useState<PublicationStatus | 'all'>('all');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  const filtered =
-    filter === 'all' ? publications : publications.filter((p) => p.status === filter);
-
-  const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
+  const [status, setStatus] = useState<PublicationStatus | 'all'>('all');
+  const [query, setQuery] = useState('');
+  const [year, setYear] = useState('');
+  const matches = publications.filter(paper =>
+    (status === 'all' || paper.status === status) &&
+    (!year || String(paper.year) === year) &&
+    [paper.title, paper.venue, paper.authors, paper.award, ...paper.tags, ...(paper.keywords ?? [])]
+      .join(' ').toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const selected = matches.filter(paper => paper.featured);
+  const archive = matches.filter(paper => !paper.featured);
 
   return (
-    <section id="publications" className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          title="Publications"
-          subtitle="9 publications across top venues in medical AI and privacy"
-        />
-
-        {/* Filter bar */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {filters.map((f) => (
-            <button
-              key={f.value}
-              onClick={() => setFilter(f.value)}
-              className={`px-4 py-2 rounded-full text-sm transition-all ${
-                filter === f.value
-                  ? 'bg-accent text-white'
-                  : 'glass text-tertiary hover:text-primary'
-              }`}
-            >
-              {f.label}
+    <section className="wrap chapter" id="publications">
+      <SectionHeading id="publications" />
+      <div className="tools">
+        <div className="filters" role="group" aria-label="Publication status">
+          <button aria-pressed={status === 'all'} onClick={() => setStatus('all')}>All {publications.length}</button>
+          {statuses.map(key => (
+            <button key={key} aria-pressed={status === key} onClick={() => setStatus(key)}>
+              {labels[key]} {publications.filter(paper => paper.status === key).length}
             </button>
           ))}
         </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {filtered.map((pub, i) => {
-            const isExpanded = expandedId === pub.id;
-            const hasExtra = pub.abstract || (pub.keywords && pub.keywords.length > 0);
-
-            return (
-              <motion.div
-                key={pub.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-              >
-                <GlassCard
-                  className={`transition-all duration-300 ${
-                    pub.award ? 'border-amber-500/30' : ''
-                  } ${isExpanded ? 'ring-1 ring-accent/40' : ''}`}
-                >
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        text={statusConfig[pub.status].label}
-                        variant={statusConfig[pub.status].variant}
-                      />
-                      {pub.featured && <Badge text="Featured" variant="highlight" />}
-                    </div>
-                    <span className="text-text-muted text-sm">{pub.year}</span>
-                  </div>
-
-                  <h3 className="text-primary font-medium mb-2 leading-snug">{pub.title}</h3>
-                  <p className="text-text-muted text-sm mb-3">{pub.authors}</p>
-                  <p className="text-accent-text text-sm font-medium mb-3">{pub.venue}</p>
-
-                  {pub.award && (
-                    <div className="flex items-center gap-2 text-amber-400 text-sm mb-3">
-                      <FaTrophy />
-                      <span>{pub.award}</span>
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-2">
-                    {pub.tags.map((tag) => (
-                      <Badge key={tag} text={tag} />
-                    ))}
-                  </div>
-
-                  {/* Expanded content */}
-                  <AnimatePresence>
-                    {isExpanded && hasExtra && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-4 mt-4 border-t border-[var(--color-border-subtle)]">
-                          {pub.abstract && (
-                            <div className="mb-4 pl-4 border-l-2 border-accent/50">
-                              <p className="text-sm text-tertiary italic leading-relaxed">
-                                {pub.abstract}
-                              </p>
-                            </div>
-                          )}
-
-                          {pub.keywords && pub.keywords.length > 0 && (
-                            <div className="flex flex-wrap gap-2">
-                              {pub.keywords.map((keyword) => (
-                                <span
-                                  key={keyword}
-                                  className="px-2.5 py-0.5 text-xs rounded-full text-accent-text border border-accent/30 bg-accent/5"
-                                >
-                                  {keyword}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Toggle button */}
-                  {hasExtra && (
-                    <button
-                      onClick={() => toggleExpand(pub.id)}
-                      className={`inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 text-xs font-medium rounded-full border transition-all ${
-                        isExpanded
-                          ? 'border-accent/40 text-accent-text bg-accent/10'
-                          : 'border-[var(--color-border)] text-tertiary hover:border-accent/30 hover:text-accent-text hover:bg-accent/5'
-                      }`}
-                    >
-                      <span>{isExpanded ? 'Hide Abstract' : 'Abstract'}</span>
-                      <motion.span
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="inline-flex"
-                      >
-                        <FiChevronDown size={12} />
-                      </motion.span>
-                    </button>
-                  )}
-                </GlassCard>
-              </motion.div>
-            );
-          })}
-        </div>
+        <label className="search">
+          <FiSearch />
+          <input type="search" placeholder="Search research" aria-label="Search research"
+            value={query} onChange={event => setQuery(event.target.value)} />
+        </label>
+        <select aria-label="Publication year" value={year} onChange={event => setYear(event.target.value)}>
+          <option value="">All years</option>
+          {years.map(item => <option key={item}>{item}</option>)}
+        </select>
       </div>
+      <div role="status" className="results">
+        {(status !== 'all' || query || year) && (
+          <>
+            {matches.length} {matches.length === 1 ? 'result' : 'results'}
+            <button onClick={() => { setStatus('all'); setQuery(''); setYear(''); }}>Clear filters</button>
+          </>
+        )}
+      </div>
+      {selected.length > 0 && (
+        <div className="selected">
+          {selected.map(paper => <Paper key={paper.id} paper={paper} />)}
+        </div>
+      )}
+      {archive.map(paper => <Paper key={paper.id} paper={paper} />)}
     </section>
   );
 }

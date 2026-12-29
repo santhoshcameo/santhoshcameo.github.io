@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Fraunces } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ThemeProvider from '@/components/providers/ThemeProvider';
 
-const inter = Inter({ subsets: ['latin'] });
+const display = Fraunces({ subsets: ['latin'], weight: '400', variable: '--display' });
+const sans = localFont({ src: './fonts/GeistVF.woff', weight: '100 900', variable: '--sans' });
+const mono = localFont({ src: './fonts/GeistMonoVF.woff', weight: '100 900', variable: '--mono' });
 
 export const metadata: Metadata = {
   title: 'Santhosh Parampottupadam | AI Researcher, PhD',
@@ -24,10 +27,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
         <ThemeProvider>
+          <a className="skip" href="#main">Skip to content</a>
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

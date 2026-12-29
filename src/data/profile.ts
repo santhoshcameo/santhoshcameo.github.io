@@ -16,5 +16,5 @@ export const profile: Profile = {
   email: 'santhosh.cameo@gmail.com',
   github: 'https://github.com/santhoshcameo',
   linkedin: 'https://linkedin.com/in/santhoshresearchscientist',
-  googleScholar: 'https://scholar.google.com/citations?user=PLACEHOLDER',
+  googleScholar: 'https://scholar.google.com/scholar?q=author%3A%22Santhosh+Parampottupadam%22',
 };

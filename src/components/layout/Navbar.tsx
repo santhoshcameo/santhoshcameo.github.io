@@ -1,83 +1,73 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import { useEffect, useRef, useState } from 'react';
+import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 import { NAV_LINKS } from '@/lib/constants';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [open]);
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map(link => document.querySelector(link.href));
+    const track = () => {
+      let current = '';
+      sections.forEach(section => {
+        if (section && section.getBoundingClientRect().top <= 140) current = `#${section.id}`;
+      });
+      setActive(current);
+    };
+    track();
+    window.addEventListener('scroll', track, { passive: true });
+    return () => window.removeEventListener('scroll', track);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? 'glass py-3' : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold text-gradient">
-          SP
+    <header ref={header} onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }} onKeyDown={event => {
+      if (event.key === 'Escape' && open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <nav className="wrap bar" aria-label="Main">
+        <a href="#main" className="brand" aria-label="SP — Santhosh Parampottupadam, home" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">✳</span> SP
         </a>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-tertiary hover:text-primary transition-colors"
-            >
-              {link.label}
+        <div className="primary-links">
+          {NAV_LINKS.slice(0, 3).map(link => (
+            <a key={link.href} href={link.href} aria-current={active === link.href ? 'location' : undefined}
+              onClick={() => setOpen(false)}>{link.label}</a>
+          ))}
+        </div>
+        <a className="contact-link" href="#contact" onClick={() => setOpen(false)}>Contact <FiArrowUpRight /></a>
+        <ThemeToggle />
+        <button className="icon-button" ref={toggle} aria-controls="index" aria-expanded={open}
+          aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <div id="index" hidden={!open}>
+          {NAV_LINKS.map((link, i) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}
+              aria-current={active === link.href ? 'location' : undefined}>
+              <span className="micro">0{i + 1}</span>{link.label}
             </a>
           ))}
-          <ThemeToggle />
         </div>
-
-        {/* Mobile toggle */}
-        <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
-          <button
-            className="text-tertiary hover:text-primary"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass mx-4 mt-2 rounded-xl overflow-hidden"
-          >
-            <div className="flex flex-col p-4 gap-3">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-tertiary hover:text-primary transition-colors"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      </nav>
+    </header>
   );
 }
