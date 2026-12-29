@@ -217,7 +217,6 @@ dd { margin-top: 4px; font-size: .96rem; }
 .calendar { overflow-x: auto; min-height: 200px; }
 /* Keep horizontal scrolling on the keyboard-accessible region, not its nested chart. */
 .calendar > .react-activity-calendar { max-width: none !important; }
-.sports { margin-top: 30px; }
 .sports svg { color: var(--rust); font-size: 2rem; margin-bottom: 12px; }
 footer#contact { padding: 64px 0 32px; background: var(--ink); color: var(--paper); }
 #contact a:hover { color: inherit; text-decoration: underline; }
